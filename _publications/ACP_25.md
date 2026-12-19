@@ -11,6 +11,6 @@ citation: 'J. Lin, G. Shen, and Y. Li, "Twisted and Folded: Increasing the Capac
 
 Authors: **J. Lin**, G. Shen, Y. Li
 
-Abstract: High-dimensional ROADM/OXCs, driven by cloud, 5G, and AI, use spatial super-channels and switching fabrics to enhance spectral efficiency. This paper reviews traditional ROADM/OXC designs, analyzes their scaling challenges, and introduces novel architectures, including sparse, pay-as-you-grow, and Clos-based structures.
+Abstract: In a conventional Clos-WSS optical cross-connect (OXC) constructed using N×N wavelength-selective switches (WSSs), a portion of WSS ports must remain idle to satisfy the strictly non-blocking (SNB) condition, leading to inefficient utilization of network ports. In this paper, we propose the TF-Clos-WSS OXC, which integrates the twisted and folded Clos (TF-Clos) architecture into the conventional Clos-WSS OXC. Numerical results show that the TF-Clos-WSS OXC significantly improves capacity compared to the conventional Clos-WSS OXC. Furthermore, the analysis reveals that the wavelength dimension has a more significant impact on the capacity of the Clos-WSS OXC than on the TF-Clos-WSS OXC.
 
 [Download paper here](https://ieeexplore.ieee.org/document/11349753)
