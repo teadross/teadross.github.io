@@ -30,6 +30,19 @@
   title_zh: "天翼云代码贡献标杆奖"
   detail_zh: "天翼云科技有限公司部门级表彰。"
 
+- date: "2024.08"
+  title: "First Prize, Suzhou Natural Science Outstanding Academic Paper Award"
+  detail: "First-author paper in IEEE Communications Magazine (15 first prizes citywide)."
+  title_zh: "苏州市自然科学优秀学术论文一等奖"
+  detail_zh: "第一作者 IEEE Communications Magazine 论文入选（全市仅 15 篇一等奖）。"
+  links:
+    - label: "Paper"
+      label_zh: "论文"
+      url: "https://ieeexplore.ieee.org/document/10210476"
+    - label: "Official Notice"
+      label_zh: "官方公告"
+      url: "https://www.suzhou.gov.cn/szsrmzf/zfwj/202408/877524fe82ad4b54affee72967cfc444.shtml"
+
 - date: "2024.01"
   title: "Distinguished Master’s Thesis Award of Soochow University"
   title_zh: "苏州大学优秀硕士学位论文"
