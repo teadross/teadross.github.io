@@ -1,10 +1,36 @@
 ---
-layout: archive
-title: "Talks and presentations"
+layout: page
+title: "Talks and Presentations"
+section_code: "TLK"
+subtitle: "Conference presentations and recorded videos."
 permalink: /talks/
-author_profile: true
 ---
 
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+{%- comment -%}
+  学术演讲列表页：按日期倒序展示 _talks/ 中的全部演讲记录，支持直接跳转 B 站视频或查看详情页。
+{%- endcomment -%}
+
+{%- assign sorted_talks = site.talks | sort: "date" | reverse -%}
+
+<div class="entry-list">
+  {%- for post in sorted_talks -%}
+    <article class="entry-card surface">
+      <div class="entry-card__top">
+        <a class="entry-card__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <span class="badge mono">{{ post.date | date: "%Y-%m-%d" }}</span>
+      </div>
+
+      <div class="entry-card__meta mono">
+        {%- if post.venue -%}{{ post.venue }}{%- endif -%}
+        {%- if post.location -%} · {{ post.location }}{%- endif -%}
+      </div>
+
+      <div class="entry-card__actions mono">
+        <a class="mini-link" href="{{ post.url | relative_url }}">Details</a>
+        {%- if post.video_url -%}
+          <a class="mini-link" href="{{ post.video_url }}" target="_blank" rel="noopener">Watch Video ↗</a>
+        {%- endif -%}
+      </div>
+    </article>
+  {%- endfor -%}
+</div>

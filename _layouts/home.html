@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{%- comment -%}
+  首页布局（用于 _pages/about.md）：
+  - 顶部展示个人名片 Hero 与实时学术指标栏
+  - 下方渲染 _pages/about.md 的正文内容（Biography、Research Interests、Faith、Highlights & Honors）
+{%- endcomment -%}
+
+<section class="hero surface">
+  <img class="hero__avatar"
+       src="{{ site.author.avatar | relative_url }}"
+       alt="{{ site.author.name }}"
+       width="104"
+       height="104">
+  <div class="hero__body">
+    <div class="hero__eyebrow mono">{{ site.author.eyebrow }}</div>
+    <h1 class="hero__title">
+      {{ site.author.name }}
+      <span class="hero__cn">({{ site.author.chinese_name }})</span>
+    </h1>
+    <p class="hero__lead">
+      I study scalable and reliable network systems across backbone, data center, and cloud-edge environments.
+      I build AI backends for RAG and agents, and deploy and quantize CV and LLM models.
+      I am also a trained first aider.
+    </p>
+    <div class="chip-row mono">
+      <span class="chip chip--muted">{{ site.author.location }}</span>
+      <a class="chip" href="mailto:{{ site.author.email }}">Email</a>
+      <a class="chip" href="{{ site.author.github_url }}" target="_blank" rel="noopener">GitHub</a>
+      <a class="chip" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="chip" href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
+    </div>
+  </div>
+</section>
+
+{% include metrics_bar.html %}
+
+<article class="home-content">
+  {{ content }}
+</article>

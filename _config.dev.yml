@@ -1,13 +1,7 @@
-# Develop override settings
+# ==============================================================================
+# 本地开发覆盖配置
+# 启动命令：bundle exec jekyll serve --config _config.yml,_config.dev.yml
+# ==============================================================================
 
-url: http://127.0.0.1:4000
-
-analytics:
-  provider: false
-
-comments:
-  disqus:
-    shortname            : "mmistakes-dev"
-
-sass:
-  style: expanded
+url: "http://127.0.0.1:4000"
+baseurl: ""

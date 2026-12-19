@@ -1,13 +1,28 @@
-# main links links
+# ==============================================================================
+# 顶部主导航栏配置
+# label: 终端风格展示标签；url: 站内路由；collection: 可选，用于自动展示条目数量
+# ==============================================================================
+
 main:
+  - title: "About"
+    label: "~/about"
+    url: "/"
+
   - title: "Publications"
-    url: /publications/
+    label: "~/papers"
+    url: "/publications/"
+    collection: "publications"
 
   - title: "Talks"
-    url: /talks/    
-        
+    label: "~/talks"
+    url: "/talks/"
+    collection: "talks"
+
   - title: "Blog Posts"
-    url: /posts/
-    
+    label: "~/posts"
+    url: "/posts/"
+    collection: "posts"
+
   - title: "CV"
-    url: /cv/
+    label: "~/cv"
+    url: "/cv/"

@@ -1,21 +1,41 @@
-{% include base_path %}
-
+{%- comment -%}
+  公共 <head> 片段：负责页面标题、SEO 元信息、样式加载以及防闪烁主题初始化。
+{%- endcomment -%}
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-{% include seo.html %}
+{%- comment -%} 首页直接使用站点标题，子页面采用 "页面标题 · 站点标题" 格式 {%- endcomment -%}
+<title>{% if page.url == "/" %}{{ site.title }} ({{ site.subtitle }}){% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<meta name="author" content="{{ site.author.name }}">
 
-<link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+{%- comment -%} 基础 Open Graph 信息，改善社交平台分享预览 {%- endcomment -%}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% if page.url == '/' %}{{ site.title }} ({{ site.subtitle }}){% else %}{{ page.title }} · {{ site.title }}{% endif %}">
+<meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
 
-<!-- http://t.co/dKP3o1e -->
-<meta name="HandheldFriendly" content="True">
-<meta name="MobileOptimized" content="320">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }} Feed" href="{{ '/feed.xml' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 
+{%- comment -%}
+  在页面首屏渲染前同步写入 data-theme，避免暗色模式用户看到短暂白屏闪烁。
+  这里只做最小化读取，完整交互逻辑位于 assets/js/site.js。
+{%- endcomment -%}
 <script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  (function () {
+    var savedTheme = null;
+    try {
+      savedTheme = window.localStorage.getItem("site-theme");
+    } catch (error) {
+      savedTheme = null;
+    }
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var initialTheme = savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : (prefersDark ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", initialTheme);
+  })();
 </script>
-
-<!-- For all browsers -->
-<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css?v={{ site.time | date: '%s' }}">
-
-<meta http-equiv="cleartype" content="on">

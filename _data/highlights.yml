@@ -1,0 +1,56 @@
+# ==============================================================================
+# Selected Highlights & Honors 数据表
+# 维护说明：
+#   - 新增成绩或奖项时，按时间倒序添加到此文件即可，无需修改 HTML 模板。
+#   - 仅收录真实可验证的公开链接；无公开页面的校内/内部奖项省略 links 字段。
+# ==============================================================================
+
+- date: "2026.12"
+  title: "veKnow Document Parsing on ParseBench-2"
+  detail: "Ranked #1 on the Vision Track and #2 Overall (Overall 89.68 across 4,317 real-world documents, Dec. 11, 2026 leaderboard snapshot)."
+  links:
+    - label: "PR #376"
+      url: "https://github.com/run-llama/ParseBench/pull/376"
+    - label: "Results"
+      url: "https://huggingface.co/datasets/llamaindex/ParseBench-2-results/discussions/32"
+    - label: "WeChat"
+      url: "https://mp.weixin.qq.com/s/aeRCLMRKpUjnm_VKDpzzcg"
+
+- date: "2025"
+  title: "Departmental Excellence Award for Code Contributions"
+  detail: "China Telecom Cloud Computing Corporation (天翼云代码贡献标杆奖)."
+
+- date: "2024"
+  title: "Distinguished Master’s Thesis Award of Jiangsu Province"
+  detail: "江苏省优秀硕士学位论文."
+
+- date: "2024"
+  title: "Distinguished Master’s Thesis Award of Soochow University"
+  detail: "苏州大学优秀硕士学位论文."
+
+- date: "2023"
+  title: "Distinguished Master’s Thesis Award from the Chinese Institute of Electronics"
+  detail: "中国电子学会优秀硕士学位论文（《基于 Clos 网络的 OXC 架构设计及阻塞性能分析》）."
+  links:
+    - label: "CIE Official"
+      url: "https://www.cie.org.cn/list_43/12007.html"
+    - label: "Soochow Univ."
+      url: "https://dzxx.suda.edu.cn/9b/45/c8206a564037/page.htm"
+    - label: "WeChat"
+      url: "https://mp.weixin.qq.com/s/hXfUFiV5bGH6DoS87lVH5g"
+
+- date: "2023"
+  title: "Outstanding Graduate of Soochow University"
+  detail: "苏州大学优秀毕业生."
+
+- date: "2022"
+  title: "National Scholarship"
+  detail: "国家奖学金."
+
+- date: "2022"
+  title: "HUAWEI Outstanding Cooperation Project Award"
+  detail: "华为优秀合作项目奖."
+
+- date: "2019"
+  title: "Outstanding Three-Good Student of Soochow University"
+  detail: "苏州大学三好学生标兵."
