@@ -29,15 +29,15 @@ redirect_from:
         <span class="i18n-zh">2026.05 – 至今</span>
       </dt>
       <dd class="cv-dl__val">
-        <span class="i18n-en"><strong>ByteDance</strong> — AI Backend Engineer, AI Team</span>
-        <span class="i18n-zh"><strong>字节跳动（ByteDance）</strong> — AI 团队 AI 后端工程师</span>
+        <span class="i18n-en"><strong>ByteDance</strong> — AI Backend Engineer, Data Platform</span>
+        <span class="i18n-zh"><strong>字节跳动（ByteDance）</strong> — 数据平台 AI 后端工程师</span>
       </dd>
     </div>
     <div class="cv-dl__row">
       <dt class="cv-dl__key cv-dl__key--date mono">2023.07 – 2026.05</dt>
       <dd class="cv-dl__val">
-        <span class="i18n-en"><strong>China Telecom Cloud Computing Corporation</strong> — AI Backend Engineer, XiRang AI Applications Team</span>
-        <span class="i18n-zh"><strong>天翼云科技有限公司</strong> — 息壤 AI 应用团队 AI 后端工程师</span>
+        <span class="i18n-en"><strong>China Telecom Cloud Computing Corporation</strong> — AI Backend Engineer, AI Applications Business Unit</span>
+        <span class="i18n-zh"><strong>天翼云科技有限公司</strong> — AI 应用事业部 AI 后端工程师</span>
       </dd>
     </div>
   </dl>
