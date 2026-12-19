@@ -1,262 +1,109 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve`. If you change this file, please restart the server process.
+# ==============================================================================
+# Jekyll 站点核心配置（兼容 GitHub Pages 原生构建）
+# 修改此文件后，本地 `jekyll serve` 需要重启才会生效。
+# ==============================================================================
 
-# Site Settings
-locale                   : "zh-CN"
-title                    : "Jiemin Lin"
-title_separator          : "-"
-name                     : &name "Jiemin Lin"
-description              : &description "Backend developer and network optimization researcher."
-url                      : https://teadross.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "teadross/teadross.github.io"
-teaser                   :  # filename of teaser fallback image placed in /images/
-breadcrumbs              : false # true, false (default)
-words_per_minute         : 160
-future                   : false
-read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-comments:
-  provider               : false
-atom_feed:
-  path                   : # blank (default) uses feed.xml
+# 站点基础元信息
+# 显式关闭 GitHub Pages 默认注入的 jekyll-theme-primer，完全使用本仓库自定义骨架与样式
+theme: null
+locale: "zh-CN"
+title: "Jiemin Lin"
+subtitle: "林玠珉"
+description: "AI backend engineer and network systems researcher."
+url: "https://teadross.github.io"
+baseurl: ""
+repository: "teadross/teadross.github.io"
+timezone: "Asia/Shanghai"
 
-# SEO Related
-google_site_verification :
-bing_site_verification   :
-alexa_site_verification  :
-yandex_site_verification :
-
-# Social Sharing
-twitter:
-  username               : &twitter
-facebook:
-  username               :
-  app_id                 :
-  publisher              :
-og_image                 :  # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
-social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
-
-
-# Analytics
-analytics:
-  provider               : false
-  google:
-    tracking_id          :
-
-
-# Site Author
+# 个人身份与社交链接（供页头、主页名片与页脚统一读取）
 author:
-  name             : "Jiemin Lin (林玠珉)"
-  avatar           : "profile.jpg"
-  bio              : "Interested in network optimization."
-  location         : "Shanghai, China"
-  employer         :
-  pubmed           : 
-  googlescholar    : "https://scholar.google.com/citations?user=2wnXZxgAAAAJ"
-  email            : "jmlin@alu.suda.edu.cn"
-  researchgate     : 
-  uri              :
-  bitbucket        :
-  codepen          :
-  dribbble         :
-  flickr           :
-  facebook         :
-  foursquare       :
-  github           : "teadross"
-  google_plus      :
-  keybase          :
-  instagram        :
-  impactstory      : 
-  lastfm           :
-  linkedin         :
-  orcid            : "https://orcid.org/0000-0001-9575-1648"
-  pinterest        :
-  soundcloud       :
-  stackoverflow    : 
-  steam            :
-  tumblr           :
-  twitter          : 
-  vine             :
-  weibo            :
-  xing             :
-  youtube          :
-  wikipedia        :
+  name: "Jiemin Lin"
+  chinese_name: "林玠珉"
+  eyebrow: "AI Backend · Network Systems"
+  avatar: "/images/profile.jpg"
+  location: "Shanghai, China"
+  email: "jmlin@alu.suda.edu.cn"
+  github: "teadross"
+  github_url: "https://github.com/teadross"
+  googlescholar_id: "2wnXZxgAAAAJ"
+  googlescholar: "https://scholar.google.com/citations?user=2wnXZxgAAAAJ"
+  orcid: "https://orcid.org/0000-0001-9575-1648"
+  response_sla: "I typically respond within 24 hours."
 
+# 背景氛围图配置（替换这两张透明羽化 PNG 文件即可更换站点双侧淡化背景）
+background_art:
+  top: "/images/bg/diana-top.png"
+  bottom: "/images/bg/diana-bottom.png"
 
-# Reading Files
+# 文件包含与排除规则（确保 _pages 参与构建，同时排除本地脚本与构建产物）
 include:
-  - .htaccess
   - _pages
-  - files
+
 exclude:
-  - "*.sublime-project"
-  - "*.sublime-workspace"
-  - .asset-cache
   - .bundle
-  - .jekyll-assets-cache
-  - .sass-cache
-  - CHANGELOG
-  - Capfile
+  - .github
+  - .vscode
+  - AGENTS.md
   - Gemfile
-  - Gruntfile.js
+  - Gemfile.lock
   - LICENSE
-  - README
-  - Rakefile
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
-  - config
-  - gulpfile.js
-  - log
-  - node_modules
-  - package.json
-  - tmp
+  - README.md
+  - _config.dev.yml
+  - scripts
   - vendor
-keep_files:
-  - .git
-  - .svn
+
 encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
+future: false
 
-
-# Conversion
+# Markdown 渲染器配置（GitHub Pages 标准 Kramdown + GFM）
 markdown: kramdown
 highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
-
-# Markdown Processing
 kramdown:
   input: GFM
   hard_wrap: false
   auto_ids: true
-  footnote_nr: 1
-  entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
 
-
-# Collections
+# 内容集合：论文（_publications）与学术演讲（_talks）
+# 注意：permalink 保持与历史站点完全一致，避免外部引用链接失效
 collections:
   publications:
     output: true
-    permalink: /:collection/:path/
+    permalink: /publication/:path/
   talks:
     output: true
-    permalink: /:collection/:path/
+    permalink: /talks/:path/
 
+# 博客默认路由规则（具体文章的 frontmatter permalink 会覆盖此项）
+permalink: /posts/:year/:month/:title/
 
-# Defaults
+# 各类页面的默认布局配置
 defaults:
-  # _posts
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: single
-      author_profile: true
-      read_time: false
-      comments: false
-      share: false
-      related: false
-  # _pages
   - scope:
       path: ""
       type: pages
     values:
-      layout: single
-      author_profile: true
-  # _publications
+      layout: page
   - scope:
       path: ""
       type: publications
     values:
       layout: single
-      author_profile: true
-      share: false
-      comments: false
-  # _talks
+      item_type: "Publication"
   - scope:
       path: ""
       type: talks
     values:
-      layout: talk
-      author_profile: true
-      share: false
+      layout: single
+      item_type: "Talk"
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      item_type: "Blog Post"
 
-# Sass/SCSS
-sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-
-# Outputting
-permalink: /:categories/:title/
-# paginate: 5 # amount of posts to show
-# paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-
-# Plugins
+# GitHub Pages 官方白名单插件
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
   - jekyll-feed
   - jekyll-redirect-from
-# mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
-
-
-# Archives
-#  Type
-#  - GitHub Pages compatible archive pages built with Liquid ~> type: liquid (default)
-#  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
-#  Path (examples)
-#  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
-#  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
-#  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
-#  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
-# https://github.com/jekyll/jekyll-archives
-# jekyll-archives:
-#   enabled:
-#     - categories
-#     - tags
-#   layouts:
-#     category: archive-taxonomy
-#     tag: archive-taxonomy
-#   permalinks:
-#     category: /categories/:name/
-#     tag: /tags/:name/
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development

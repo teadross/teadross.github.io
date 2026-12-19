@@ -1,0 +1,65 @@
+# ==============================================================================
+# Selected Highlights & Honors 数据表（支持中英双语，按时间 YYYY.MM 严格倒序）
+# 维护说明：
+#   - 英文版仅写纯英文（title / 可选 detail），中文版仅写纯中文（title_zh / 可选 detail_zh），
+#     避免英文界面出现多余的“: 中文”重复尾巴。
+#   - 仅收录真实可验证的公开链接；无公开页面的校内/内部奖项省略 links 字段。
+# ==============================================================================
+
+- date: "2026.12"
+  title: "veKnow Document Parsing"
+  detail: "Ranked #1 on the Vision Track and #2 Overall on the open-source ParseBench-2 leaderboard (as of Dec. 11, 2026)."
+  title_zh: "知识引擎 veKnow 文档解析"
+  detail_zh: "在知名开源榜单 ParseBench-2 中位列视觉赛道第 1、总榜第 2（截至 2026 年 12 月 11 日）。"
+  links:
+    - label: "PR #376"
+      url: "https://github.com/run-llama/ParseBench/pull/376"
+    - label: "Results"
+      url: "https://huggingface.co/datasets/llamaindex/ParseBench-2-results/discussions/32"
+    - label: "WeChat"
+      label_zh: "微信推文"
+      url: "https://mp.weixin.qq.com/s/aeRCLMRKpUjnm_VKDpzzcg"
+
+- date: "2024.11"
+  title: "Distinguished Master’s Thesis Award of Jiangsu Province"
+  title_zh: "江苏省优秀硕士学位论文"
+
+- date: "2024.10"
+  title: "Departmental Excellence Award for Code Contributions"
+  detail: "China Telecom Cloud Computing Corporation."
+  title_zh: "天翼云代码贡献标杆奖"
+  detail_zh: "天翼云科技有限公司部门级表彰。"
+
+- date: "2024.01"
+  title: "Distinguished Master’s Thesis Award of Soochow University"
+  title_zh: "苏州大学优秀硕士学位论文"
+
+- date: "2024.01"
+  title: "Distinguished Master’s Thesis Award from the Chinese Institute of Electronics"
+  title_zh: "中国电子学会优秀硕士学位论文"
+  links:
+    - label: "CIE Official"
+      label_zh: "电子学会官网"
+      url: "https://www.cie.org.cn/list_43/12007.html"
+    - label: "Soochow Univ."
+      label_zh: "苏大电院"
+      url: "https://dzxx.suda.edu.cn/9b/45/c8206a564037/page.htm"
+    - label: "WeChat"
+      label_zh: "微信推文"
+      url: "https://mp.weixin.qq.com/s/hXfUFiV5bGH6DoS87lVH5g"
+
+- date: "2023.06"
+  title: "Outstanding Graduate of Soochow University"
+  title_zh: "苏州大学优秀毕业生"
+
+- date: "2022.12"
+  title: "National Scholarship"
+  title_zh: "研究生国家奖学金"
+
+- date: "2022.06"
+  title: "HUAWEI Outstanding Cooperation Project Award"
+  title_zh: "华为优秀合作项目奖"
+
+- date: "2019.12"
+  title: "Outstanding Three-Good Student of Soochow University"
+  title_zh: "苏州大学三好学生标兵"

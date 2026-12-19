@@ -1,0 +1,50 @@
+# ==============================================================================
+# 定时同步学术指标（Google Scholar + 中国知网 CNKI）工作流
+#
+# 说明：
+# - 每周一 UTC 02:00（北京时间 10:00）自动运行，也支持在 GitHub Actions 页面手动触发。
+# - 建议在仓库 Settings -> Secrets and variables -> Actions 中配置 SERPAPI_API_KEY
+#   （SerpApi 免费额度即可覆盖每周一次的 Google Scholar 抓取）。
+# - 若拉取结果与仓库现有 metrics.json 一致，则不产生空提交。
+# ==============================================================================
+
+name: Update Academic Metrics
+
+on:
+  schedule:
+    # 每周一北京时间 10:00 自动执行
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch and aggregate metrics
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          CNKI_PROFILE_URL: ${{ vars.CNKI_PROFILE_URL }}
+        run: python3 scripts/update_metrics.py
+
+      - name: Commit updated metrics if changed
+        run: |
+          if git diff --quiet _data/metrics.json assets/data/metrics.json; then
+            echo "Metrics unchanged; skip commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/metrics.json assets/data/metrics.json
+          git commit -m "chore: update academic metrics"
+          git push

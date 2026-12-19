@@ -1,92 +1,91 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  单篇条目详情页布局（用于每篇论文 / 演讲 / 博客的独立链接页，支持中英双语界面标签）：
+  - 保留所有历史 permalink 的完整可访问性
+  - 自动展示发布日期、会议/期刊名称、地点、引用格式和原论文/外部链接
+{%- endcomment -%}
 
-{% include base_path %}
+{%- comment -%} 根据条目所属集合，计算返回列表页的地址与中英双语文案 {%- endcomment -%}
+{%- assign back_url = "/" -%}
+{%- assign back_label_en = "Back to About" -%}
+{%- assign back_label_zh = "返回首页" -%}
+{%- assign type_label_zh = page.item_type -%}
+{%- if page.collection == "publications" -%}
+  {%- assign back_url = "/publications/" -%}
+  {%- assign back_label_en = "All Publications" -%}
+  {%- assign back_label_zh = "全部论文" -%}
+  {%- assign type_label_zh = "论文" -%}
+{%- elsif page.collection == "talks" -%}
+  {%- assign back_url = "/talks/" -%}
+  {%- assign back_label_en = "All Talks" -%}
+  {%- assign back_label_zh = "全部演讲" -%}
+  {%- assign type_label_zh = "学术演讲" -%}
+{%- elsif page.collection == "posts" -%}
+  {%- assign back_url = "/posts/" -%}
+  {%- assign back_label_en = "All Blog Posts" -%}
+  {%- assign back_label_zh = "全部博客" -%}
+  {%- assign type_label_zh = "技术博客" -%}
+{%- endif -%}
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% endif %}
+<article class="detail-article surface">
+  <div class="detail-nav mono">
+    <a href="{{ back_url | relative_url }}">
+      &larr; <span class="i18n-en">{{ back_label_en }}</span><span class="i18n-zh">{{ back_label_zh }}</span>
+    </a>
+    {%- if page.item_type -%}
+      <span class="badge">
+        <span class="i18n-en">{{ page.item_type }}</span>
+        <span class="i18n-zh">{{ type_label_zh }}</span>
+      </span>
+    {%- endif -%}
+  </div>
 
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
+  <h1 class="detail-title">{{ page.title }}</h1>
 
-<div id="main" role="main">
-  {% include sidebar.html %}
+  <div class="detail-meta mono">
+    {%- if page.date -%}
+      <span>{{ page.date | date: "%Y-%m-%d" }}</span>
+    {%- endif -%}
+    {%- if page.venue -%}
+      <span aria-hidden="true">·</span>
+      <span>{{ page.venue }}</span>
+    {%- endif -%}
+    {%- if page.location -%}
+      <span aria-hidden="true">·</span>
+      <span>{{ page.location }}</span>
+    {%- endif -%}
+  </div>
 
-  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
-    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
-
-    <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
-          {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-             
-        {% if page.citation and page.paperurl %}
-          <p>Recommended citation: {{ page.citation }} <a href="{{ page.paperurl }}"><u>{{ page.paperurl }}</u></a></p>
-        {% elsif page.citation %}
-          <p>Recommended citation: {{ page.citation }} </p>
-        {% endif %}
-    
-        </header>
-      {% endunless %}
-
-      <section class="page__content" itemprop="text">
-        {{ content }}
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-      </section>
-
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-      </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% unless page.show_pagination == false %}
-        {% include post_pagination.html %}
-      {% endunless %}
+  {%- if page.tags and page.tags.size > 0 -%}
+    <div class="tag-list mono">
+      {%- for tag in page.tags -%}
+        <span class="tag">#{{ tag }}</span>
+      {%- endfor -%}
     </div>
+  {%- endif -%}
 
-    {% if site.comments.provider and page.comments %}
-      {% include comments.html %}
-    {% endif %}
-  </article>
+  <div class="detail-body prose">
+    {{ content }}
+  </div>
 
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
+  {%- if page.citation -%}
+    <section class="citation-box">
+      <div class="citation-box__label mono">
+        <span class="i18n-en">Recommended Citation</span>
+        <span class="i18n-zh">推荐引用格式</span>
       </div>
+      <p class="citation-box__text">{{ page.citation }}</p>
+    </section>
+  {%- endif -%}
+
+  {%- if page.paperurl -%}
+    <div class="detail-actions mono">
+      <a class="action-btn" href="{{ page.paperurl }}" target="_blank" rel="noopener">
+        <span class="i18n-en">Open Paper Source ↗</span>
+        <span class="i18n-zh">查看论文原文 ↗</span>
+      </a>
     </div>
-  {% endif %}
-</div>
+  {%- endif -%}
+</article>

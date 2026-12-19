@@ -5,6 +5,7 @@ permalink: /posts/2012/08/Zhihu-lock/
 tags:
   - Spin Lock
   - MutEx
+external_url: 'https://zhuanlan.zhihu.com/p/550205239'
 ---
 
 A Zhihu Blog about locks.

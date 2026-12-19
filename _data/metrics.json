@@ -1,0 +1,46 @@
+{
+  "updated_at": "2026-12-19T03:09:14Z",
+  "deduplicate_overlap": {
+    "papers": 1,
+    "citations": 0,
+    "patents": 0
+  },
+  "totals": {
+    "papers": 15,
+    "citations": 130,
+    "patents": 24
+  },
+  "display": {
+    "papers": "15+",
+    "citations": "130+",
+    "patents": "24"
+  },
+  "sources": {
+    "google_scholar": {
+      "papers": 13,
+      "citations": 130,
+      "patents": 1,
+      "status": "live",
+      "fetched_at": "2026-12-19T03:09:11Z",
+      "profile_url": "https://scholar.google.com/citations?user=2wnXZxgAAAAJ",
+      "note": "synced via Google Scholar"
+    },
+    "google_patents": {
+      "papers": 0,
+      "citations": 0,
+      "patents": 23,
+      "status": "live",
+      "fetched_at": "2026-12-19T03:09:13Z",
+      "profile_url": "https://patents.google.com/?inventor=%E6%9E%97%E7%8E%A0%E7%8F%89",
+      "note": "synced via Google Patents (inventor=林玠珉)"
+    },
+    "cnki": {
+      "papers": 3,
+      "citations": 0,
+      "patents": 0,
+      "status": "baseline",
+      "fetched_at": "2026-12-19T03:09:11Z",
+      "note": "CNKI/万方对无头请求有 403/验证码拦截，默认记录已知中文发表；可用 CLI 参数校准。"
+    }
+  }
+}

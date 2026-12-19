@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- comment -%}
+  标准子页面布局（用于 Publications、Talks、Blog Posts、CV、404 等列表或文档页，支持中英双语标题与副标题）。
+{%- endcomment -%}
+
+<article class="page-article">
+  <header class="page-header">
+    <div class="page-header__meta mono">
+      {%- if page.section_code -%}
+        <span class="sec-idx">{{ page.section_code }}</span>
+      {%- endif -%}
+      <h1 class="page-header__title">
+        <span class="i18n-en">{{ page.title }}</span>
+        <span class="i18n-zh">{{ page.title_zh | default: page.title }}</span>
+      </h1>
+    </div>
+    {%- if page.subtitle or page.subtitle_zh -%}
+      <p class="page-header__subtitle mono">
+        <span class="i18n-en">{{ page.subtitle }}</span>
+        <span class="i18n-zh">{{ page.subtitle_zh | default: page.subtitle }}</span>
+      </p>
+    {%- endif -%}
+  </header>
+
+  <div class="page-body">
+    {{ content }}
+  </div>
+</article>

@@ -7,6 +7,7 @@ tags:
   - ip
   - Routing
   - Networking
+external_url: 'https://zhuanlan.zhihu.com/p/2004694929964815377'
 ---
 
 A Zhihu Blog about the Linux ip command family, with a focus on ip rule and ip route for policy routing and packet path control.

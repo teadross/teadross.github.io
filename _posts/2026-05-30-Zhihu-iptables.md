@@ -7,6 +7,7 @@ tags:
   - iptables
   - Docker
   - Networking
+external_url: 'https://zhuanlan.zhihu.com/p/2004625826239488734'
 ---
 
 A Zhihu Blog about the iptables command, netfilter hooks, Linux packet-processing tables and chains, and practical access-control rules for Docker bridge networking.

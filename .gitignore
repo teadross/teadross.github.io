@@ -1,3 +1,15 @@
+# Jekyll 构建产物与缓存
 _site/
+.jekyll-cache/
+.sass-cache/
+
+# Ruby 本地依赖缓存
 .bundle/
 vendor/
+
+# Python 字节码缓存
+__pycache__/
+*.pyc
+
+# macOS 系统文件
+.DS_Store

@@ -1,31 +1,37 @@
----
-layout: compress
----
-
-{% include base_path %}
-
+{%- comment -%}
+  基础页面骨架：
+  - 所有页面共享此骨架，包含双侧淡化嘉然背景图、顶部导航、主体内容区与页脚。
+  - 背景图层固定在最底层（z-index: 0）并设置 pointer-events: none，确保不影响任何文本选择和链接点击。
+{%- endcomment -%}
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true">
+    <img class="backdrop-art backdrop-art--top"
+         src="{{ site.background_art.top | relative_url }}"
+         alt=""
+         loading="eager"
+         decoding="async">
+    <img class="backdrop-art backdrop-art--bottom"
+         src="{{ site.background_art.bottom | relative_url }}"
+         alt=""
+         loading="lazy"
+         decoding="async">
+  </div>
 
-  <body>
+  <div class="site-shell">
+    {% include header.html %}
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    <main class="main-container" id="main-content">
+      {{ content }}
+    </main>
 
-    {{ content }}
+    {% include footer.html %}
+  </div>
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
 </html>

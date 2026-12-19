@@ -1,0 +1,76 @@
+{%- comment -%}
+  站点顶部导航栏：
+  - 左侧：极客终端风格的站点标识 + 当前路径提示
+  - 右侧：主导航链接（支持中英切换与自动统计集合条目数） + 语言切换按钮 + 明暗主题切换按钮
+{%- endcomment -%}
+{%- assign current_slug = "about" -%}
+{%- if page.url contains "/publications" or page.url contains "/publication/" -%}
+  {%- assign current_slug = "papers" -%}
+{%- elsif page.url contains "/talks" -%}
+  {%- assign current_slug = "talks" -%}
+{%- elsif page.url contains "/posts" -%}
+  {%- assign current_slug = "posts" -%}
+{%- elsif page.url contains "/cv" -%}
+  {%- assign current_slug = "cv" -%}
+{%- elsif page.url == "/404.html" -%}
+  {%- assign current_slug = "404" -%}
+{%- endif -%}
+
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <a class="brand mono" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} Home">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span>teadross.github.io</span>
+      <span class="brand__slash" aria-hidden="true">/</span>
+      <span class="brand__crumb">{{ current_slug }}</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      {%- for item in site.data.navigation.main -%}
+        {%- comment -%} 判断当前路由是否命中该导航项，用于高亮激活态 {%- endcomment -%}
+        {%- assign is_active = false -%}
+        {%- if item.url == "/" and page.url == "/" -%}
+          {%- assign is_active = true -%}
+        {%- elsif item.url != "/" and page.url contains item.url -%}
+          {%- assign is_active = true -%}
+        {%- elsif item.url == "/publications/" and page.url contains "/publication/" -%}
+          {%- assign is_active = true -%}
+        {%- endif -%}
+
+        {%- comment -%} 按配置计算对应集合的条目总数，不依赖手写数字 {%- endcomment -%}
+        {%- assign item_count = nil -%}
+        {%- if item.collection == "publications" -%}
+          {%- assign item_count = site.publications.size -%}
+        {%- elsif item.collection == "talks" -%}
+          {%- assign item_count = site.talks.size -%}
+        {%- elsif item.collection == "posts" -%}
+          {%- assign item_count = site.posts.size -%}
+        {%- endif -%}
+
+        <a class="nav__link mono{% if is_active %} is-active{% endif %}"
+           href="{{ item.url | relative_url }}"
+           {% if is_active %}aria-current="page"{% endif %}>
+          <span class="i18n-en">{{ item.label }}</span>
+          <span class="i18n-zh">{{ item.label_zh | default: item.label }}</span>{% if item_count %}<span class="nav__count">[{{ item_count }}]</span>{% endif %}
+        </a>
+      {%- endfor -%}
+
+      {%- comment -%} 右上角中英双语切换按钮：默认英文时显示 "中文"，中文模式下显示 "EN" {%- endcomment -%}
+      <button type="button"
+              class="lang-toggle mono"
+              id="lang-toggle"
+              aria-label="Switch language between English and Chinese"
+              title="切换中英文 / Switch language">
+        <span id="lang-toggle-label">中文</span>
+      </button>
+
+      <button type="button"
+              class="theme-toggle mono"
+              id="theme-toggle"
+              aria-label="Toggle color theme"
+              title="切换浅色 / 深色主题">
+        <span id="theme-toggle-label">light</span>
+      </button>
+    </nav>
+  </div>
+</header>
