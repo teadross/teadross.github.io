@@ -7,10 +7,10 @@
 # ==============================================================================
 
 - date: "2026.12"
-  title: "veKnow Document Parsing on ParseBench-2"
-  detail: "Ranked #1 on the Vision Track and #2 Overall (Overall 89.68 across 4,317 real-world documents, Dec. 11, 2026 leaderboard snapshot)."
-  title_zh: "知识引擎 veKnow 文档解析 · ParseBench-2"
-  detail_zh: "在企业级文档解析基准（全量 4,317 篇真实文档，2026 年 12 月 11 日官方榜单快照）中取得 Overall 89.68，位列视觉赛道第 1、总榜第 2。"
+  title: "veKnow Document Parsing"
+  detail: "Ranked #1 on the Vision Track and #2 Overall on the open-source ParseBench-2 leaderboard (as of Dec. 11, 2026)."
+  title_zh: "知识引擎 veKnow 文档解析"
+  detail_zh: "在知名开源榜单 ParseBench-2 中位列视觉赛道第 1、总榜第 2（截至 2026 年 12 月 11 日）。"
   links:
     - label: "PR #376"
       url: "https://github.com/run-llama/ParseBench/pull/376"
@@ -35,8 +35,8 @@
   title_zh: "苏州大学优秀硕士学位论文"
 
 - date: "2024.01"
-  title: "Distinguished Master’s Thesis Award from the Chinese Institute of Electronics (2023)"
-  title_zh: "中国电子学会优秀硕士学位论文（2023 年度）"
+  title: "Distinguished Master’s Thesis Award from the Chinese Institute of Electronics"
+  title_zh: "中国电子学会优秀硕士学位论文"
   links:
     - label: "CIE Official"
       label_zh: "电子学会官网"
