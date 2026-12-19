@@ -48,8 +48,8 @@ teadross.github.io/
 ├── images/
 │   ├── profile.jpg              # 个人头像
 │   └── bg/
-│       ├── diana-top.jpg        # 右上角淡化背景氛围图
-│       └── diana-bottom.jpg     # 左下角淡化背景氛围图
+│       ├── diana-top.png        # 右上角淡化嘉然背景图（平滑羽化透明 PNG）
+│       └── diana-bottom.png     # 左下角淡化嘉然背景图（平滑羽化透明 PNG）
 ├── scripts/
 │   ├── update_metrics.py        # Google Scholar + CNKI 学术指标同步脚本（纯标准库）
 │   └── test_update_metrics.py   # 指标脚本单元测试
@@ -101,7 +101,7 @@ bundle exec jekyll build
 - 如需修改页面文案，成对维护 `.i18n-en` 和 `.i18n-zh` 区块即可。
 
 ### 更换背景图或二次优化美术风格
-- **替换嘉然背景图**：直接替换 `images/bg/diana-top.jpg` 和 `images/bg/diana-bottom.jpg`（保持同名即可自动生效）。
+- **替换嘉然背景图**：直接替换 `images/bg/diana-top.png` 和 `images/bg/diana-bottom.png`（建议使用带透明通道的羽化 PNG，保持同名即可自动生效）。
 - **调整视觉主题**：打开 [assets/css/site.css](assets/css/site.css)，顶部的 `:root` 与 `[data-theme="dark"]` 集中管理了配色、字体、圆角、容器宽度以及背景图透明度（`--bg-art-opacity`），可直接迭代美术风格而不影响页面内容。
 
 ---

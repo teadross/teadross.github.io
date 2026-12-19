@@ -31,10 +31,10 @@
   --accent-faith: #db6b97;
   --accent-status: #16a34a;
 
-  /* 嘉然双侧背景图的淡化参数（浅色模式下用正片叠底自然融入白底） */
+  /* 嘉然双侧背景图的淡化参数（PNG 已内置平滑透明羽化边缘，浅/深色均无矩形边框） */
   --bg-art-opacity: 0.24;
-  --bg-art-blend: multiply;
-  --bg-art-filter: saturate(0.75) contrast(0.95);
+  --bg-art-blend: normal;
+  --bg-art-filter: saturate(0.82) contrast(0.96);
 
   /* 排版与布局尺寸 */
   --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
@@ -63,10 +63,10 @@
   --accent-faith: #f08cb4;
   --accent-status: #3fb950;
 
-  /* 深色模式下调低背景图亮度与不透明度，避免白底插画刺眼 */
-  --bg-art-opacity: 0.08;
-  --bg-art-blend: screen;
-  --bg-art-filter: saturate(0.65) brightness(0.85);
+  /* 深色模式下保持 normal 混合并适度降亮，避免白色区域产生亮边或矩形灰框 */
+  --bg-art-opacity: 0.16;
+  --bg-art-blend: normal;
+  --bg-art-filter: saturate(0.78) brightness(0.86);
 }
 
 /* ----------------------------------------------------------------------------
@@ -147,14 +147,14 @@ button:focus-visible {
 
 .backdrop-art {
   position: absolute;
-  width: clamp(220px, 26vw, 390px);
+  width: clamp(240px, 27vw, 410px);
   height: auto;
   opacity: var(--bg-art-opacity);
   filter: var(--bg-art-filter);
   mix-blend-mode: var(--bg-art-blend);
-  /* 径向渐隐遮罩：柔和消融边缘，消除矩形边框感 */
-  -webkit-mask-image: radial-gradient(ellipse 70% 74% at 50% 48%, #000 46%, transparent 96%);
-  mask-image: radial-gradient(ellipse 70% 74% at 50% 48%, #000 46%, transparent 96%);
+  /* 径向渐隐遮罩：椭圆半径严格小于 50%，保证边缘到达图片矩形边界前已完全透明 */
+  -webkit-mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 48% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
 }
 
 /* 右上角背景图 */

@@ -1,36 +1,46 @@
 {
-  "updated_at": "2026-12-19T02:30:00Z",
+  "updated_at": "2026-12-19T03:09:14Z",
   "deduplicate_overlap": {
-    "papers": 0,
+    "papers": 1,
     "citations": 0,
     "patents": 0
   },
   "totals": {
-    "papers": 14,
-    "citations": 126,
-    "patents": 20
+    "papers": 15,
+    "citations": 130,
+    "patents": 24
   },
   "display": {
-    "papers": "14+",
-    "citations": "126+",
-    "patents": "20+"
+    "papers": "15+",
+    "citations": "130+",
+    "patents": "24"
   },
   "sources": {
     "google_scholar": {
-      "papers": 14,
-      "citations": 126,
-      "patents": 0,
-      "status": "baseline",
-      "fetched_at": "2026-12-19T02:30:00Z",
-      "profile_url": "https://scholar.google.com/citations?user=2wnXZxgAAAAJ"
+      "papers": 13,
+      "citations": 130,
+      "patents": 1,
+      "status": "live",
+      "fetched_at": "2026-12-19T03:09:11Z",
+      "profile_url": "https://scholar.google.com/citations?user=2wnXZxgAAAAJ",
+      "note": "synced via Google Scholar"
     },
-    "cnki": {
+    "google_patents": {
       "papers": 0,
       "citations": 0,
-      "patents": 20,
+      "patents": 23,
+      "status": "live",
+      "fetched_at": "2026-12-19T03:09:13Z",
+      "profile_url": "https://patents.google.com/?inventor=%E6%9E%97%E7%8E%A0%E7%8F%89",
+      "note": "synced via Google Patents (inventor=林玠珉)"
+    },
+    "cnki": {
+      "papers": 3,
+      "citations": 0,
+      "patents": 0,
       "status": "baseline",
-      "fetched_at": "2026-12-19T02:30:00Z",
-      "note": "运行 scripts/update_metrics.py 可自动拉取并刷新；遇验证码时自动保留上一次有效值。"
+      "fetched_at": "2026-12-19T03:09:11Z",
+      "note": "CNKI/万方对无头请求有 403/验证码拦截，默认记录已知中文发表；可用 CLI 参数校准。"
     }
   }
 }

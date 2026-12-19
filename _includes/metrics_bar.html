@@ -75,7 +75,7 @@
     </span>
   </div>
 
-  {%- comment -%} 默认折叠的数据源明细面板，点击上方按钮可展开查看双源拆分与同步状态 {%- endcomment -%}
+  {%- comment -%} 默认折叠的数据源明细面板，点击上方按钮可展开查看多源拆分与同步状态 {%- endcomment -%}
   <div class="metrics-breakdown mono" id="metrics-breakdown" hidden>
     <div class="metrics-breakdown__row">
       <span>
@@ -87,6 +87,16 @@
         citations={{ m.sources.google_scholar.citations }} ·
         patents={{ m.sources.google_scholar.patents }}
         ({{ m.sources.google_scholar.status }})
+      </span>
+    </div>
+    <div class="metrics-breakdown__row">
+      <span>
+        <span class="i18n-en">Google Patents</span>
+        <span class="i18n-zh">谷歌专利 (林玠珉)</span>
+      </span>
+      <span id="breakdown-gp">
+        patents={{ m.sources.google_patents.patents }}
+        ({{ m.sources.google_patents.status }})
       </span>
     </div>
     <div class="metrics-breakdown__row">

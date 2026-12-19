@@ -30,10 +30,10 @@ author:
   orcid: "https://orcid.org/0000-0001-9575-1648"
   response_sla: "I typically respond within 24 hours."
 
-# 背景氛围图配置（替换这两张文件即可更换站点双侧淡化背景）
+# 背景氛围图配置（替换这两张透明羽化 PNG 文件即可更换站点双侧淡化背景）
 background_art:
-  top: "/images/bg/diana-top.jpg"
-  bottom: "/images/bg/diana-bottom.jpg"
+  top: "/images/bg/diana-top.png"
+  bottom: "/images/bg/diana-bottom.png"
 
 # 文件包含与排除规则（确保 _pages 参与构建，同时排除本地脚本与构建产物）
 include:

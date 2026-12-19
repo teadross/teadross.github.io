@@ -175,6 +175,7 @@
     const patentsEl = document.getElementById("metric-patents");
     const dateElements = document.querySelectorAll(".js-metrics-date");
     const gsEl = document.getElementById("breakdown-gs");
+    const gpEl = document.getElementById("breakdown-gp");
     const cnkiEl = document.getElementById("breakdown-cnki");
 
     if (papersEl && (display.papers || typeof totals.papers === "number")) {
@@ -195,6 +196,11 @@
     }
     if (gsEl && sources.google_scholar) {
       gsEl.textContent = formatSourceSummary(sources.google_scholar);
+    }
+    if (gpEl && sources.google_patents) {
+      const gpPatents = typeof sources.google_patents.patents === "number" ? sources.google_patents.patents : 0;
+      const gpStatus = typeof sources.google_patents.status === "string" ? sources.google_patents.status : "unknown";
+      gpEl.textContent = "patents=" + gpPatents + " (" + gpStatus + ")";
     }
     if (cnkiEl && sources.cnki) {
       cnkiEl.textContent = formatSourceSummary(sources.cnki);

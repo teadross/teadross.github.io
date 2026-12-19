@@ -27,7 +27,7 @@
 | `assets/css/site.css` | 全局纯 CSS 样式表，顶部集中定义了所有浅色/深色设计变量 | 视觉迭代主入口 |
 | `assets/js/site.js` | 极简原生 ES6 交互脚本（主题切换 + 默认英文/中文切换 + 学术指标明细展开） | 低 |
 | `images/profile.jpg` | 个人头像 | 低 |
-| `images/bg/` | 双侧淡化嘉然背景图：`diana-top.jpg`、`diana-bottom.jpg` | 按需替换 |
+| `images/bg/` | 双侧淡化嘉然背景图：`diana-top.png`、`diana-bottom.png`（内置平滑羽化透明边） | 按需替换 |
 | `scripts/update_metrics.py` | 学术指标抓取与汇总脚本（仅用 Python 3 标准库） | 低 |
 | `scripts/test_update_metrics.py` | `update_metrics.py` 的单元测试 | 随脚本维护 |
 | `.github/workflows/update-metrics.yml` | GitHub Actions 每周定时更新学术指标工作流 | 低 |
