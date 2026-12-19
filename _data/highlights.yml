@@ -7,10 +7,10 @@
 # ==============================================================================
 
 - date: "2026.12"
-  title: "veKnow Document Parsing"
-  detail: "Ranked #1 on the Vision Track and #2 Overall on the open-source ParseBench-2 leaderboard (as of Dec. 11, 2026)."
-  title_zh: "知识引擎 veKnow 文档解析"
-  detail_zh: "在知名开源榜单 ParseBench-2 中位列视觉赛道第 1、总榜第 2（截至 2026 年 12 月 11 日）。"
+  title: "#2 Overall (#1 on the Vision Track), ParseBench-2 Open-Source Leaderboard"
+  detail: "veKnow Document Parsing (as of Dec. 11, 2026)"
+  title_zh: "开源榜单 ParseBench-2 总榜第 2（视觉赛道第 1）"
+  detail_zh: "知识引擎 veKnow 文档解析（截至 2026 年 12 月 11 日）"
   links:
     - label: "PR #376"
       url: "https://github.com/run-llama/ParseBench/pull/376"
