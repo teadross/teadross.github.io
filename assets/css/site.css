@@ -327,13 +327,6 @@ button:focus-visible {
   font-weight: 700;
 }
 
-.hero__cn {
-  font-size: 1.15rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-left: 4px;
-}
-
 .hero__lead {
   margin: 0 0 12px;
   font-size: 0.94rem;
@@ -785,7 +778,7 @@ button:focus-visible {
 
 .cv-dl__row {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   gap: 6px 16px;
   padding: 8px 0;
   border-bottom: 1px solid var(--border-color);
@@ -817,6 +810,7 @@ button:focus-visible {
   font-size: 0.80rem;
   color: var(--text-muted);
   padding-top: 2px;
+  white-space: nowrap;
 }
 
 .cv-dl__val {

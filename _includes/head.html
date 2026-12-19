@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 {%- comment -%} 首页直接使用站点标题，子页面采用 "页面标题 · 站点标题" 格式 {%- endcomment -%}
-<title>{% if page.url == "/" %}{{ site.title }} ({{ site.subtitle }}){% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
 <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
 <meta name="author" content="{{ site.author.name }}">
 
 {%- comment -%} 基础 Open Graph 信息，改善社交平台分享预览 {%- endcomment -%}
 <meta property="og:type" content="website">
-<meta property="og:title" content="{% if page.url == '/' %}{{ site.title }} ({{ site.subtitle }}){% else %}{{ page.title }} · {{ site.title }}{% endif %}">
+<meta property="og:title" content="{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}">
 <meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ site.author.avatar | absolute_url }}">

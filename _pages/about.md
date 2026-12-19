@@ -36,8 +36,8 @@ redirect_from:
   </div>
 
   <div class="prose i18n-zh">
-    <p>我目前就职于<strong>字节跳动（ByteDance）</strong>，担任 AI 后端工程师。此前，我曾在天翼云科技有限公司从事 AI 后端系统与基础设施研发工作。</p>
-    <p>我拥有三年以上检索增强生成（RAG）、AI 智能体（Agent）以及生产级 AI 系统部署与运维经验，同时深耕 GPU/NPU 集群管理，以及语音、计算机视觉（CV）和大语言模型（LLM）的模型部署与量化优化。</p>
+    <p>我目前就职于<strong>字节跳动</strong>，担任 AI 后端工程师。此前，我曾在天翼云科技有限公司从事 AI 后端系统与基础设施研发工作。</p>
+    <p>我拥有三年以上检索增强生成（RAG）、AI 智能体以及生产级 AI 系统部署与运维经验，同时深耕 GPU/NPU 集群管理，以及语音、计算机视觉（CV）和大语言模型（LLM）的模型部署与量化优化。</p>
     <p>我于苏州大学获得硕士学位，师从<a href="https://scholar.google.com/citations?user=1pPsTbAAAAAJ" target="_blank" rel="noopener">沈纲祥教授</a>，学术训练涵盖电子工程、信息工程与网络通信领域。</p>
     <p>此外，我也是同时持有中国红十字会与美国心脏协会（AHA）认证的持证急救员。非常欢迎就学术研究、工程实践或新想法展开交流，欢迎通过<a href="mailto:{{ site.author.email }}">邮件</a>联系我，我通常会在 24 小时内回复。</p>
   </div>
@@ -70,7 +70,7 @@ redirect_from:
         <span class="i18n-zh">数据中心网络</span>
       </h3>
       <p class="i18n-en">My work focuses on AI-driven network architectures that support diverse services such as unicast, multicast, and co-flow. I have designed optical-circuit-switching-based architectures and algorithms for efficient service deployment.</p>
-      <p class="i18n-zh">聚焦面向 AI 业务的网络架构设计，支持单播、组播与协流（co-flow）等多样化通信模式，并设计基于光电路交换（OCS）的架构与高效业务部署算法。</p>
+      <p class="i18n-zh">聚焦面向 AI 业务的网络架构设计，支持单播、组播与协流等多样化通信模式，并设计基于光电路交换的架构与高效业务部署算法。</p>
     </div>
 
     <div class="research-card surface">
@@ -79,7 +79,7 @@ redirect_from:
         <span class="i18n-zh">骨干光网络</span>
       </h3>
       <p class="i18n-en">I study blocking theory for switching networks and next-generation switching elements. My work includes strictly non-blocking conditions, blocking probability models, and Optical Cross-Connect (OXC) designs.</p>
-      <p class="i18n-zh">研究交换网络阻塞理论与下一代光交换器件，工作涵盖严格无阻塞（SNB）条件推导、阻塞率解析建模以及高维度光交叉连接（OXC）架构设计。</p>
+      <p class="i18n-zh">研究交换网络阻塞理论与下一代光交换器件，工作涵盖严格无阻塞条件推导、阻塞率解析建模以及高维度光交叉连接（OXC）架构设计。</p>
     </div>
 
     <div class="research-card surface">
@@ -88,7 +88,7 @@ redirect_from:
         <span class="i18n-zh">云边协同网络</span>
       </h3>
       <p class="i18n-en">I focus on survivability and resilience in Multi-access Edge Computing (MEC) scenarios, including integer linear programming models and heuristic algorithms for access-point and link protection.</p>
-      <p class="i18n-zh">关注多接入边缘计算（MEC）场景下的网络生存性与弹性保障，包括面向接入点与链路保护的整数线性规划（ILP）建模与启发式求解算法。</p>
+      <p class="i18n-zh">关注多接入边缘计算（MEC）场景下的网络生存性与弹性保障，包括面向接入点与链路保护的整数线性规划建模与启发式求解算法。</p>
     </div>
   </div>
 

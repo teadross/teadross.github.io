@@ -3,7 +3,11 @@
 {%- endcomment -%}
 <footer class="footer" role="contentinfo">
   <div class="footer__inner mono">
-    <span>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} ({{ site.author.chinese_name }})</span>
+    <span>
+      &copy; {{ site.time | date: "%Y" }}
+      <span class="i18n-en">{{ site.author.name }}</span>
+      <span class="i18n-zh">{{ site.author.chinese_name }}</span>
+    </span>
     <span class="footer__links">
       <a href="mailto:{{ site.author.email }}"><span class="i18n-en">Email</span><span class="i18n-zh">邮箱</span></a>
       <span aria-hidden="true">·</span>

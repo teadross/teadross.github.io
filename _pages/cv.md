@@ -30,7 +30,7 @@ redirect_from:
       </dt>
       <dd class="cv-dl__val">
         <span class="i18n-en"><strong>ByteDance</strong> — AI Backend Engineer, Data Platform</span>
-        <span class="i18n-zh"><strong>字节跳动（ByteDance）</strong> — 数据平台 AI 后端工程师</span>
+        <span class="i18n-zh"><strong>字节跳动</strong> — 数据平台 AI 后端工程师</span>
       </dd>
     </div>
     <div class="cv-dl__row">
@@ -85,7 +85,7 @@ redirect_from:
     <div class="cv-dl__row">
       <dt class="cv-dl__key">
         <span class="i18n-en">Data Systems</span>
-        <span class="i18n-zh">数据系统（存储 / 检索 / 分析）</span>
+        <span class="i18n-zh">数据系统</span>
       </dt>
       <dd class="cv-dl__val">
         <span class="i18n-en">MySQL (Relational); Redis (Key-Value / Cache); Milvus / Faiss / OpenSearch (Vector DB / Semantic Retrieval); MinIO / S3 (Object Storage / Data Lake)</span>
@@ -123,7 +123,7 @@ redirect_from:
       </dt>
       <dd class="cv-dl__val">
         <span class="i18n-en">NVIDIA / Ascend (TensorRT / ATC / GPU &amp; NPU Optimization)</span>
-        <span class="i18n-zh">NVIDIA / 昇腾 Ascend（TensorRT / ATC / GPU 与 NPU 推理优化）</span>
+        <span class="i18n-zh">NVIDIA / 昇腾（TensorRT / ATC / GPU 与 NPU 推理优化）</span>
       </dd>
     </div>
     <div class="cv-dl__row">
@@ -140,7 +140,7 @@ redirect_from:
       </dt>
       <dd class="cv-dl__val">
         <span class="i18n-en">Queueing Theory; Integer Linear Programming; Set Theory; MATLAB / AMPL</span>
-        <span class="i18n-zh">排队论（Queueing Theory）；整数线性规划（ILP）；集合论（Set Theory）；MATLAB / AMPL</span>
+        <span class="i18n-zh">排队论；整数线性规划；集合论；MATLAB / AMPL</span>
       </dd>
     </div>
     <div class="cv-dl__row">
