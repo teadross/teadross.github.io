@@ -1,7 +1,8 @@
 # ==============================================================================
-# Selected Highlights & Honors 数据表（支持中英双语）
+# Selected Highlights & Honors 数据表（支持中英双语，按时间 YYYY.MM 严格倒序）
 # 维护说明：
-#   - 新增成绩或奖项时，按时间倒序添加到此文件，并填写英文（title/detail）与中文（title_zh/detail_zh）。
+#   - 英文版仅写纯英文（title / 可选 detail），中文版仅写纯中文（title_zh / 可选 detail_zh），
+#     避免英文界面出现多余的“: 中文”重复尾巴。
 #   - 仅收录真实可验证的公开链接；无公开页面的校内/内部奖项省略 links 字段。
 # ==============================================================================
 
@@ -19,29 +20,23 @@
       label_zh: "微信推文"
       url: "https://mp.weixin.qq.com/s/aeRCLMRKpUjnm_VKDpzzcg"
 
-- date: "2025"
-  title: "Departmental Excellence Award for Code Contributions"
-  detail: "China Telecom Cloud Computing Corporation (天翼云代码贡献标杆奖)."
-  title_zh: "天翼云代码贡献标杆奖"
-  detail_zh: "天翼云科技有限公司部门级代码贡献表彰。"
-
-- date: "2024"
+- date: "2024.11"
   title: "Distinguished Master’s Thesis Award of Jiangsu Province"
-  detail: "江苏省优秀硕士学位论文."
   title_zh: "江苏省优秀硕士学位论文"
-  detail_zh: "2024 年度江苏省优秀硕士学位论文。"
 
-- date: "2024"
+- date: "2024.10"
+  title: "Departmental Excellence Award for Code Contributions"
+  detail: "China Telecom Cloud Computing Corporation."
+  title_zh: "天翼云代码贡献标杆奖"
+  detail_zh: "天翼云科技有限公司部门级表彰。"
+
+- date: "2024.01"
   title: "Distinguished Master’s Thesis Award of Soochow University"
-  detail: "苏州大学优秀硕士学位论文."
   title_zh: "苏州大学优秀硕士学位论文"
-  detail_zh: "2024 年度苏州大学优秀硕士学位论文。"
 
-- date: "2023"
-  title: "Distinguished Master’s Thesis Award from the Chinese Institute of Electronics"
-  detail: "中国电子学会优秀硕士学位论文（《基于 Clos 网络的 OXC 架构设计及阻塞性能分析》）."
-  title_zh: "中国电子学会优秀硕士学位论文"
-  detail_zh: "入选 2023 年度中国电子学会硕士学位论文激励计划（《基于 Clos 网络的 OXC 架构设计及阻塞性能分析》）。"
+- date: "2024.01"
+  title: "Distinguished Master’s Thesis Award from the Chinese Institute of Electronics (2023)"
+  title_zh: "中国电子学会优秀硕士学位论文（2023 年度）"
   links:
     - label: "CIE Official"
       label_zh: "电子学会官网"
@@ -53,26 +48,18 @@
       label_zh: "微信推文"
       url: "https://mp.weixin.qq.com/s/hXfUFiV5bGH6DoS87lVH5g"
 
-- date: "2023"
+- date: "2023.06"
   title: "Outstanding Graduate of Soochow University"
-  detail: "苏州大学优秀毕业生."
   title_zh: "苏州大学优秀毕业生"
-  detail_zh: "苏州大学 2023 届优秀毕业研究生。"
 
-- date: "2022"
+- date: "2022.12"
   title: "National Scholarship"
-  detail: "国家奖学金."
   title_zh: "研究生国家奖学金"
-  detail_zh: "2022 年度国家奖学金。"
 
-- date: "2022"
+- date: "2022.06"
   title: "HUAWEI Outstanding Cooperation Project Award"
-  detail: "华为优秀合作项目奖."
   title_zh: "华为优秀合作项目奖"
-  detail_zh: "2022 年度华为高校合作优秀项目表彰。"
 
-- date: "2019"
+- date: "2019.12"
   title: "Outstanding Three-Good Student of Soochow University"
-  detail: "苏州大学三好学生标兵."
   title_zh: "苏州大学三好学生标兵"
-  detail_zh: "2019 年度苏州大学三好学生标兵。"

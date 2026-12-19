@@ -150,7 +150,7 @@ redirect_from:
             <strong>{{ item.title }}</strong>{% if item.detail %}: {{ item.detail }}{% endif %}
           </span>
           <span class="i18n-zh">
-            <strong>{{ item.title_zh | default: item.title }}</strong>{% if item.detail_zh or item.detail %}：{{ item.detail_zh | default: item.detail }}{% endif %}
+            <strong>{{ item.title_zh | default: item.title }}</strong>{% if item.detail_zh %}：{{ item.detail_zh }}{% endif %}
           </span>
           {%- if item.links and item.links.size > 0 -%}
             <span class="inline-links mono">
