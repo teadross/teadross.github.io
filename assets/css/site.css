@@ -777,6 +777,53 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+/* CV 键值两列行（用于经历、学历与技术栈：左列标签不乱折行，右列内容自然对齐） */
+.cv-dl {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-dl__row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.90rem;
+  line-height: 1.58;
+}
+
+.cv-dl__row:first-child {
+  padding-top: 2px;
+}
+
+.cv-dl__row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* 技术栈分类名较长，左列给予更宽空间避免“智能/体”类异常断字 */
+.cv-dl--skills .cv-dl__row {
+  grid-template-columns: 230px minmax(0, 1fr);
+}
+
+.cv-dl__key {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cv-dl__key--date {
+  font-weight: 500;
+  font-size: 0.80rem;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.cv-dl__val {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
 /* 单篇详情页 */
 .detail-article {
   padding: 22px 24px;
@@ -913,6 +960,13 @@ button:focus-visible {
   .honors-list__item {
     grid-template-columns: 56px minmax(0, 1fr);
     gap: 8px;
+  }
+
+  /* 移动端下 CV 两列行自动堆叠为上下结构，保证小屏清晰阅读 */
+  .cv-dl__row,
+  .cv-dl--skills .cv-dl__row {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 
   /* 手机端适当淡化背景图，保证小屏阅读对比度 */
