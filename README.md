@@ -33,7 +33,7 @@ teadross.github.io/
 │   └── metrics_bar.html         # 实时学术指标栏与数据源明细面板
 ├── _pages/                      # 顶层页面
 │   ├── about.md                 # 首页（/，兼容 /about/ 与 /about.html 重定向）
-│   ├── publications.md          # 论文列表页（/publications/）
+│   ├── publications.html        # 论文列表页（/publications/）
 │   ├── talks.html               # 演讲列表页（/talks/）
 │   ├── posts.html               # 知乎博客列表页（/posts/）
 │   ├── cv.md                    # 简历页（/cv/，兼容 /resume 重定向）

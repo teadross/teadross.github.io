@@ -20,7 +20,7 @@
 | `assets/data/metrics.json` | 与 `_data/metrics.json` 完全镜像的静态 JSON（供前端运行期读取） | 自动更新 |
 | `_layouts/` | 4 个核心页面骨架：`default.html`、`home.html`、`page.html`、`single.html` | 低 |
 | `_includes/` | 4 个公共组件：`head.html`、`header.html`、`footer.html`、`metrics_bar.html` | 低 |
-| `_pages/` | 主站点页面：`about.md`（首页）、`publications.md`、`talks.html`、`posts.html`、`cv.md`、`404.md` | 中 |
+| `_pages/` | 主站点页面：`about.md`（首页）、`publications.html`、`talks.html`、`posts.html`、`cv.md`、`404.md` | 中 |
 | `_publications/` | 论文集合（每篇 1 个 Markdown 文件，路由 `/publication/:path/`） | 中 |
 | `_talks/` | 学术演讲集合（每场 1 个 Markdown 文件，路由 `/talks/:path/`） | 中 |
 | `_posts/` | 知乎技术博客索引集合（路由保留各自 frontmatter `permalink`） | 中 |
