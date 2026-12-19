@@ -124,6 +124,15 @@ button:focus-visible {
   border-radius: var(--radius-md);
 }
 
+/* 中英双语显隐控制：默认英文（en），切换为中文（zh）时仅展示 .i18n-zh */
+:root:not([data-lang="zh"]) .i18n-zh {
+  display: none !important;
+}
+
+[data-lang="zh"] .i18n-en {
+  display: none !important;
+}
+
 /* ----------------------------------------------------------------------------
  * 3. 双侧淡化背景插画层（嘉然氛围装饰）
  * ---------------------------------------------------------------------------- */
@@ -255,7 +264,8 @@ button:focus-visible {
   opacity: 0.65;
 }
 
-.theme-toggle {
+.theme-toggle,
+.lang-toggle {
   margin-left: 6px;
   padding: 4px 8px;
   border: 1px solid var(--border-color);
@@ -266,7 +276,8 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.lang-toggle:hover {
   color: var(--text-primary);
   border-color: var(--border-strong);
 }

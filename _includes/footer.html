@@ -1,15 +1,15 @@
 {%- comment -%}
-  站点底部页脚：克制单行排版，保留核心外链与邮箱联系入口。
+  站点底部页脚：克制单行排版，保留核心外链与邮箱联系入口（支持中英双语）。
 {%- endcomment -%}
 <footer class="footer" role="contentinfo">
   <div class="footer__inner mono">
     <span>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} ({{ site.author.chinese_name }})</span>
     <span class="footer__links">
-      <a href="mailto:{{ site.author.email }}">Email</a>
+      <a href="mailto:{{ site.author.email }}"><span class="i18n-en">Email</span><span class="i18n-zh">邮箱</span></a>
       <span aria-hidden="true">·</span>
       <a href="{{ site.author.github_url }}" target="_blank" rel="noopener">GitHub</a>
       <span aria-hidden="true">·</span>
-      <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><span class="i18n-en">Google Scholar</span><span class="i18n-zh">谷歌学术</span></a>
       <span aria-hidden="true">·</span>
       <a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
       <span aria-hidden="true">·</span>

@@ -1,8 +1,10 @@
 ---
 layout: page
 title: "Talks and Presentations"
+title_zh: "学术演讲"
 section_code: "TLK"
 subtitle: "Conference presentations and recorded videos."
+subtitle_zh: "国际会议口头报告与 B 站录屏回放。"
 permalink: /talks/
 ---
 
@@ -26,9 +28,15 @@ permalink: /talks/
       </div>
 
       <div class="entry-card__actions mono">
-        <a class="mini-link" href="{{ post.url | relative_url }}">Details</a>
+        <a class="mini-link" href="{{ post.url | relative_url }}">
+          <span class="i18n-en">Details</span>
+          <span class="i18n-zh">查看详情</span>
+        </a>
         {%- if post.video_url -%}
-          <a class="mini-link" href="{{ post.video_url }}" target="_blank" rel="noopener">Watch Video ↗</a>
+          <a class="mini-link" href="{{ post.video_url }}" target="_blank" rel="noopener">
+            <span class="i18n-en">Watch Video ↗</span>
+            <span class="i18n-zh">观看视频 ↗</span>
+          </a>
         {%- endif -%}
       </div>
     </article>

@@ -2,30 +2,43 @@
 layout: default
 ---
 {%- comment -%}
-  单篇条目详情页布局（用于每篇论文 / 演讲 / 博客的独立链接页）：
+  单篇条目详情页布局（用于每篇论文 / 演讲 / 博客的独立链接页，支持中英双语界面标签）：
   - 保留所有历史 permalink 的完整可访问性
   - 自动展示发布日期、会议/期刊名称、地点、引用格式和原论文/外部链接
 {%- endcomment -%}
 
-{%- comment -%} 根据条目所属集合，计算返回列表页的地址与文案 {%- endcomment -%}
+{%- comment -%} 根据条目所属集合，计算返回列表页的地址与中英双语文案 {%- endcomment -%}
 {%- assign back_url = "/" -%}
-{%- assign back_label = "Back to About" -%}
+{%- assign back_label_en = "Back to About" -%}
+{%- assign back_label_zh = "返回首页" -%}
+{%- assign type_label_zh = page.item_type -%}
 {%- if page.collection == "publications" -%}
   {%- assign back_url = "/publications/" -%}
-  {%- assign back_label = "All Publications" -%}
+  {%- assign back_label_en = "All Publications" -%}
+  {%- assign back_label_zh = "全部论文" -%}
+  {%- assign type_label_zh = "论文" -%}
 {%- elsif page.collection == "talks" -%}
   {%- assign back_url = "/talks/" -%}
-  {%- assign back_label = "All Talks" -%}
+  {%- assign back_label_en = "All Talks" -%}
+  {%- assign back_label_zh = "全部演讲" -%}
+  {%- assign type_label_zh = "学术演讲" -%}
 {%- elsif page.collection == "posts" -%}
   {%- assign back_url = "/posts/" -%}
-  {%- assign back_label = "All Blog Posts" -%}
+  {%- assign back_label_en = "All Blog Posts" -%}
+  {%- assign back_label_zh = "全部博客" -%}
+  {%- assign type_label_zh = "技术博客" -%}
 {%- endif -%}
 
 <article class="detail-article surface">
   <div class="detail-nav mono">
-    <a href="{{ back_url | relative_url }}">&larr; {{ back_label }}</a>
+    <a href="{{ back_url | relative_url }}">
+      &larr; <span class="i18n-en">{{ back_label_en }}</span><span class="i18n-zh">{{ back_label_zh }}</span>
+    </a>
     {%- if page.item_type -%}
-      <span class="badge">{{ page.item_type }}</span>
+      <span class="badge">
+        <span class="i18n-en">{{ page.item_type }}</span>
+        <span class="i18n-zh">{{ type_label_zh }}</span>
+      </span>
     {%- endif -%}
   </div>
 
@@ -59,14 +72,20 @@ layout: default
 
   {%- if page.citation -%}
     <section class="citation-box">
-      <div class="citation-box__label mono">Recommended Citation</div>
+      <div class="citation-box__label mono">
+        <span class="i18n-en">Recommended Citation</span>
+        <span class="i18n-zh">推荐引用格式</span>
+      </div>
       <p class="citation-box__text">{{ page.citation }}</p>
     </section>
   {%- endif -%}
 
   {%- if page.paperurl -%}
     <div class="detail-actions mono">
-      <a class="action-btn" href="{{ page.paperurl }}" target="_blank" rel="noopener">Open Paper Source ↗</a>
+      <a class="action-btn" href="{{ page.paperurl }}" target="_blank" rel="noopener">
+        <span class="i18n-en">Open Paper Source ↗</span>
+        <span class="i18n-zh">查看论文原文 ↗</span>
+      </a>
     </div>
   {%- endif -%}
 </article>

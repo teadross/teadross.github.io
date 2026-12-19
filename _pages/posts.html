@@ -1,8 +1,10 @@
 ---
 layout: page
 title: "Blog Posts"
+title_zh: "技术博客"
 section_code: "LOG"
 subtitle: "Technical notes on Linux networking, systems, and foundations (hosted on Zhihu)."
+subtitle_zh: "关于 Linux 网络、并发与计算机基础的技术笔记（发布于知乎专栏）。"
 permalink: /posts/
 redirect_from:
   - /wordpress/blog-posts/
@@ -40,9 +42,15 @@ redirect_from:
     {%- endif -%}
 
     <div class="entry-card__actions mono">
-      <a class="mini-link" href="{{ post.url | relative_url }}">Summary</a>
+      <a class="mini-link" href="{{ post.url | relative_url }}">
+        <span class="i18n-en">Summary</span>
+        <span class="i18n-zh">文章导览</span>
+      </a>
       {%- if post.external_url -%}
-        <a class="mini-link" href="{{ post.external_url }}" target="_blank" rel="noopener">Read on Zhihu ↗</a>
+        <a class="mini-link" href="{{ post.external_url }}" target="_blank" rel="noopener">
+          <span class="i18n-en">Read on Zhihu ↗</span>
+          <span class="i18n-zh">前往知乎阅读 ↗</span>
+        </a>
       {%- endif -%}
     </div>
   </article>

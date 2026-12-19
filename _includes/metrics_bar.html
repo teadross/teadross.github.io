@@ -1,5 +1,5 @@
 {%- comment -%}
-  实时学术指标栏：
+  实时学术指标栏（支持中英双语）：
   - 构建期直接从 _data/metrics.json 渲染（保证关闭 JS 或首屏直出也有准确数值）
   - 运行期由 assets/js/site.js 增强，支持点击展开 Google Scholar + CNKI 明细
   - 第 4 格保留个人特色幽默：24/7 Certified First Aid Support
@@ -10,26 +10,50 @@
   <div class="metrics-grid">
     <div class="metric-cell">
       <div class="metric-val mono" id="metric-papers">{{ m.display.papers | default: m.totals.papers }}</div>
-      <div class="metric-label">Journal &amp; Conference Papers</div>
-      <div class="metric-src mono">GS + CNKI</div>
+      <div class="metric-label">
+        <span class="i18n-en">Journal &amp; Conference Papers</span>
+        <span class="i18n-zh">期刊与会议论文</span>
+      </div>
+      <div class="metric-src mono">
+        <span class="i18n-en">GS + CNKI</span>
+        <span class="i18n-zh">谷歌学术 + 中国知网</span>
+      </div>
     </div>
 
     <div class="metric-cell">
       <div class="metric-val mono" id="metric-citations">{{ m.display.citations | default: m.totals.citations }}</div>
-      <div class="metric-label">Total Citations</div>
-      <div class="metric-src mono">GS + CNKI</div>
+      <div class="metric-label">
+        <span class="i18n-en">Total Citations</span>
+        <span class="i18n-zh">论文总引用数</span>
+      </div>
+      <div class="metric-src mono">
+        <span class="i18n-en">GS + CNKI</span>
+        <span class="i18n-zh">谷歌学术 + 中国知网</span>
+      </div>
     </div>
 
     <div class="metric-cell">
       <div class="metric-val mono" id="metric-patents">{{ m.display.patents | default: m.totals.patents }}</div>
-      <div class="metric-label">Patents &amp; PCT Applications</div>
-      <div class="metric-src mono">CNKI + Google</div>
+      <div class="metric-label">
+        <span class="i18n-en">Patents &amp; PCT Applications</span>
+        <span class="i18n-zh">发明专利与 PCT 申请</span>
+      </div>
+      <div class="metric-src mono">
+        <span class="i18n-en">CNKI + Google</span>
+        <span class="i18n-zh">中国知网 + 谷歌检索</span>
+      </div>
     </div>
 
     <div class="metric-cell">
       <div class="metric-val mono">24/7</div>
-      <div class="metric-label">Certified First Aid Support</div>
-      <div class="metric-src mono">Red Cross &amp; AHA</div>
+      <div class="metric-label">
+        <span class="i18n-en">Certified First Aid Support</span>
+        <span class="i18n-zh">全天候持证急救支持</span>
+      </div>
+      <div class="metric-src mono">
+        <span class="i18n-en">Red Cross &amp; AHA</span>
+        <span class="i18n-zh">红十字会 &amp; 美国心脏协会</span>
+      </div>
     </div>
   </div>
 
@@ -40,16 +64,24 @@
             aria-expanded="false"
             aria-controls="metrics-breakdown">
       <span class="sync-dot" aria-hidden="true"></span>
-      <span id="metrics-updated">metrics synced · {{ m.updated_at | slice: 0, 10 }}</span>
-      <span class="metrics-toggle__hint">[details]</span>
+      <span class="i18n-en">metrics synced · <span class="js-metrics-date">{{ m.updated_at | slice: 0, 10 }}</span></span>
+      <span class="i18n-zh">指标同步于 · <span class="js-metrics-date">{{ m.updated_at | slice: 0, 10 }}</span></span>
+      <span class="metrics-toggle__hint i18n-en">[details]</span>
+      <span class="metrics-toggle__hint i18n-zh">[明细]</span>
     </button>
-    <span>email response: &lt; 24h</span>
+    <span>
+      <span class="i18n-en">email response: &lt; 24h</span>
+      <span class="i18n-zh">邮件通常 24 小时内回复</span>
+    </span>
   </div>
 
   {%- comment -%} 默认折叠的数据源明细面板，点击上方按钮可展开查看双源拆分与同步状态 {%- endcomment -%}
   <div class="metrics-breakdown mono" id="metrics-breakdown" hidden>
     <div class="metrics-breakdown__row">
-      <span>Google Scholar</span>
+      <span>
+        <span class="i18n-en">Google Scholar</span>
+        <span class="i18n-zh">谷歌学术 (Google Scholar)</span>
+      </span>
       <span id="breakdown-gs">
         papers={{ m.sources.google_scholar.papers }} ·
         citations={{ m.sources.google_scholar.citations }} ·
@@ -58,7 +90,10 @@
       </span>
     </div>
     <div class="metrics-breakdown__row">
-      <span>CNKI (中国知网)</span>
+      <span>
+        <span class="i18n-en">CNKI</span>
+        <span class="i18n-zh">中国知网 (CNKI)</span>
+      </span>
       <span id="breakdown-cnki">
         papers={{ m.sources.cnki.papers }} ·
         citations={{ m.sources.cnki.citations }} ·

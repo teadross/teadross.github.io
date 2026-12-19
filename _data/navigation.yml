@@ -1,28 +1,33 @@
 # ==============================================================================
-# 顶部主导航栏配置
-# label: 终端风格展示标签；url: 站内路由；collection: 可选，用于自动展示条目数量
+# 顶部主导航栏配置（支持中英双语切换）
+# label: 英文终端风格标签；label_zh: 中文终端风格标签；collection: 可选，用于自动统计条目数
 # ==============================================================================
 
 main:
   - title: "About"
     label: "~/about"
+    label_zh: "~/关于"
     url: "/"
 
   - title: "Publications"
     label: "~/papers"
+    label_zh: "~/论文"
     url: "/publications/"
     collection: "publications"
 
   - title: "Talks"
     label: "~/talks"
+    label_zh: "~/演讲"
     url: "/talks/"
     collection: "talks"
 
   - title: "Blog Posts"
     label: "~/posts"
+    label_zh: "~/博客"
     url: "/posts/"
     collection: "posts"
 
   - title: "CV"
     label: "~/cv"
+    label_zh: "~/简历"
     url: "/cv/"

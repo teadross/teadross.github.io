@@ -1,5 +1,5 @@
 {%- comment -%}
-  公共 <head> 片段：负责页面标题、SEO 元信息、样式加载以及防闪烁主题初始化。
+  公共 <head> 片段：负责页面标题、SEO 元信息、样式加载以及防闪烁的主题/语言初始化。
 {%- endcomment -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,21 +21,30 @@
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 
 {%- comment -%}
-  在页面首屏渲染前同步写入 data-theme，避免暗色模式用户看到短暂白屏闪烁。
-  这里只做最小化读取，完整交互逻辑位于 assets/js/site.js。
+  在页面首屏渲染前同步写入 data-theme 与 data-lang：
+  - 主题：优先读取 localStorage，其次跟随系统明暗模式。
+  - 语言：默认英文（en），仅当用户手动切换并保存为 zh 时切到中文，避免首屏闪烁。
 {%- endcomment -%}
 <script>
   (function () {
     var savedTheme = null;
+    var savedLang = null;
     try {
       savedTheme = window.localStorage.getItem("site-theme");
+      savedLang = window.localStorage.getItem("site-lang");
     } catch (error) {
       savedTheme = null;
+      savedLang = null;
     }
+
     var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     var initialTheme = savedTheme === "dark" || savedTheme === "light"
       ? savedTheme
       : (prefersDark ? "dark" : "light");
+    var initialLang = savedLang === "zh" ? "zh" : "en";
+
     document.documentElement.setAttribute("data-theme", initialTheme);
+    document.documentElement.setAttribute("data-lang", initialLang);
+    document.documentElement.setAttribute("lang", initialLang === "zh" ? "zh-CN" : "en");
   })();
 </script>

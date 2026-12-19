@@ -43,7 +43,7 @@ teadross.github.io/
 ├── _posts/                      # 知乎专栏文章索引（每篇一个 Markdown 文件）
 ├── assets/
 │   ├── css/site.css             # 全局纯 CSS 样式表（顶部集中管理全部视觉变量）
-│   ├── js/site.js               # 极简原生 ES6 交互脚本（主题切换、指标明细）
+│   ├── js/site.js               # 极简原生 ES6 交互脚本（主题切换、中英双语切换、指标明细）
 │   └── data/metrics.json        # 与 _data/metrics.json 镜像的前端静态数据
 ├── images/
 │   ├── profile.jpg              # 个人头像
@@ -94,7 +94,11 @@ bundle exec jekyll build
 - **新增知乎博客**：在 `_posts/` 下新建 `YYYY-MM-DD-slug.md`，填写 `title`、`date`、`tags` 和 `external_url`。
 
 ### 更新近期亮点与奖项
-- 直接编辑 [_data/highlights.yml](_data/highlights.yml)，按时间倒序增加一条即可，无需改动任何 HTML。
+- 直接编辑 [_data/highlights.yml](_data/highlights.yml)，按时间倒序增加一条即可（同步填写英文 `title`/`detail` 与中文 `title_zh`/`detail_zh`），无需改动任何 HTML。
+
+### 中英双语切换机制
+- 站点默认语言为英文（`data-lang="en"`），点击右上角 `中文` / `EN` 按钮即可实时切换并自动记住偏好（`localStorage` 键名 `site-lang`）。
+- 如需修改页面文案，成对维护 `.i18n-en` 和 `.i18n-zh` 区块即可。
 
 ### 更换背景图或二次优化美术风格
 - **替换嘉然背景图**：直接替换 `images/bg/diana-top.jpg` 和 `images/bg/diana-bottom.jpg`（保持同名即可自动生效）。

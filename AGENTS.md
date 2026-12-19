@@ -25,7 +25,7 @@
 | `_talks/` | 学术演讲集合（每场 1 个 Markdown 文件，路由 `/talks/:path/`） | 中 |
 | `_posts/` | 知乎技术博客索引集合（路由保留各自 frontmatter `permalink`） | 中 |
 | `assets/css/site.css` | 全局纯 CSS 样式表，顶部集中定义了所有浅色/深色设计变量 | 视觉迭代主入口 |
-| `assets/js/site.js` | 极简原生 ES6 交互脚本（主题切换 + 学术指标明细展开） | 低 |
+| `assets/js/site.js` | 极简原生 ES6 交互脚本（主题切换 + 默认英文/中文切换 + 学术指标明细展开） | 低 |
 | `images/profile.jpg` | 个人头像 | 低 |
 | `images/bg/` | 双侧淡化嘉然背景图：`diana-top.jpg`、`diana-bottom.jpg` | 按需替换 |
 | `scripts/update_metrics.py` | 学术指标抓取与汇总脚本（仅用 Python 3 标准库） | 低 |
@@ -65,7 +65,10 @@
 4. **双侧淡化嘉然背景图**：
    - 背景图由 `_layouts/default.html` 中的 `.page-backdrop` 渲染，通过 `assets/css/site.css` 的 `--bg-art-opacity`、`--bg-art-blend`、`--bg-art-filter` 控制淡化程度；
    - 后续美术优化可以调整构图、遮罩、透明度和色彩融合，但必须保证**浅色与深色模式下正文阅读对比度清晰**，且背景层始终 `pointer-events: none`。
-5. **零死链原则**：
+5. **中英双语切换约定**：
+   - 默认展示英文（`data-lang="en"`），右上角按钮支持切换中文（`data-lang="zh"`）并持久化到 `localStorage`（键名 `site-lang`）；
+   - 页面文案通过 `.i18n-en` 与 `.i18n-zh` 成对维护，`_data/highlights.yml` 与 `_data/navigation.yml` 同步维护 `*_zh` 字段，不拆分两套 URL 路由，确保零死链与零首屏闪烁。
+6. **零死链原则**：
    - 严禁破坏历史 URL：`/`、`/about/`、`/about.html`、`/publications/`、`/publication/*`、`/talks/`、`/talks/*`、`/posts/`、`/posts/*`、`/wordpress/blog-posts/`、`/cv/`、`/resume`、`/404.html`。
    - 保留所有论文、B 站演讲、知乎博客、GitHub、Google Scholar、ORCID、PR 与微信推文外链。
 

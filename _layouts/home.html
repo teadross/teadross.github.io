@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}
-  首页布局（用于 _pages/about.md）：
+  首页布局（用于 _pages/about.md，支持中英双语）：
   - 顶部展示个人名片 Hero 与实时学术指标栏
   - 下方渲染 _pages/about.md 的正文内容（Biography、Research Interests、Faith、Highlights & Honors）
 {%- endcomment -%}
@@ -14,21 +14,32 @@ layout: default
        width="104"
        height="104">
   <div class="hero__body">
-    <div class="hero__eyebrow mono">{{ site.author.eyebrow }}</div>
+    <div class="hero__eyebrow mono">
+      <span class="i18n-en">{{ site.author.eyebrow }}</span>
+      <span class="i18n-zh">AI 后端工程师 · 网络系统研究者</span>
+    </div>
     <h1 class="hero__title">
-      {{ site.author.name }}
-      <span class="hero__cn">({{ site.author.chinese_name }})</span>
+      <span class="i18n-en">{{ site.author.name }} <span class="hero__cn">({{ site.author.chinese_name }})</span></span>
+      <span class="i18n-zh">{{ site.author.chinese_name }} <span class="hero__cn">({{ site.author.name }})</span></span>
     </h1>
-    <p class="hero__lead">
+    <p class="hero__lead i18n-en">
       I study scalable and reliable network systems across backbone, data center, and cloud-edge environments.
       I build AI backends for RAG and agents, and deploy and quantize CV and LLM models.
       I am also a trained first aider.
     </p>
+    <p class="hero__lead i18n-zh">
+      我致力于骨干网、数据中心网络及云边协同环境下的可扩展、高可靠网络系统研究；
+      工程上专注于 RAG 与智能体（Agent）AI 后端架构，以及 CV 与大语言模型的部署和量化。
+      同时，我也是一名经过专业培训的急救员。
+    </p>
     <div class="chip-row mono">
-      <span class="chip chip--muted">{{ site.author.location }}</span>
-      <a class="chip" href="mailto:{{ site.author.email }}">Email</a>
+      <span class="chip chip--muted">
+        <span class="i18n-en">{{ site.author.location }}</span>
+        <span class="i18n-zh">中国 · 上海</span>
+      </span>
+      <a class="chip" href="mailto:{{ site.author.email }}"><span class="i18n-en">Email</span><span class="i18n-zh">邮箱</span></a>
       <a class="chip" href="{{ site.author.github_url }}" target="_blank" rel="noopener">GitHub</a>
-      <a class="chip" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="chip" href="{{ site.author.googlescholar }}" target="_blank" rel="noopener"><span class="i18n-en">Google Scholar</span><span class="i18n-zh">谷歌学术</span></a>
       <a class="chip" href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>
     </div>
   </div>

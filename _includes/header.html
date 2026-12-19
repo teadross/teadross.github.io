@@ -1,7 +1,7 @@
 {%- comment -%}
   站点顶部导航栏：
   - 左侧：极客终端风格的站点标识 + 当前路径提示
-  - 右侧：主导航链接（支持自动统计集合条目数） + 明暗主题切换按钮
+  - 右侧：主导航链接（支持中英切换与自动统计集合条目数） + 语言切换按钮 + 明暗主题切换按钮
 {%- endcomment -%}
 {%- assign current_slug = "about" -%}
 {%- if page.url contains "/publications" or page.url contains "/publication/" -%}
@@ -50,9 +50,19 @@
         <a class="nav__link mono{% if is_active %} is-active{% endif %}"
            href="{{ item.url | relative_url }}"
            {% if is_active %}aria-current="page"{% endif %}>
-          <span>{{ item.label }}</span>{% if item_count %}<span class="nav__count">[{{ item_count }}]</span>{% endif %}
+          <span class="i18n-en">{{ item.label }}</span>
+          <span class="i18n-zh">{{ item.label_zh | default: item.label }}</span>{% if item_count %}<span class="nav__count">[{{ item_count }}]</span>{% endif %}
         </a>
       {%- endfor -%}
+
+      {%- comment -%} 右上角中英双语切换按钮：默认英文时显示 "中文"，中文模式下显示 "EN" {%- endcomment -%}
+      <button type="button"
+              class="lang-toggle mono"
+              id="lang-toggle"
+              aria-label="Switch language between English and Chinese"
+              title="切换中英文 / Switch language">
+        <span id="lang-toggle-label">中文</span>
+      </button>
 
       <button type="button"
               class="theme-toggle mono"
