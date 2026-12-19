@@ -24,7 +24,8 @@ permalink: /talks/
 
       <div class="entry-card__meta mono">
         {%- if post.venue -%}{{ post.venue }}{%- endif -%}
-        {%- if post.location -%} · {{ post.location }}{%- endif -%}
+        {%- if post.venue and post.location -%} &middot; {%- endif -%}
+        {%- if post.location -%}{{ post.location }}{%- endif -%}
       </div>
 
       <div class="entry-card__actions mono">

@@ -42,15 +42,12 @@ permalink: /publications/
   <article class="entry-card surface">
     <div class="entry-card__top">
       <a class="entry-card__title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      {%- if post.venue -%}
-        <span class="badge mono">{{ post.venue }}</span>
-      {%- endif -%}
+      <span class="badge mono">{{ post.date | date: "%Y-%m-%d" }}</span>
     </div>
 
-    <div class="entry-card__meta mono">
-      <span class="i18n-en">Published {{ post.date | date: "%Y-%m-%d" }}</span>
-      <span class="i18n-zh">发表于 {{ post.date | date: "%Y-%m-%d" }}</span>
-    </div>
+    {%- if post.venue -%}
+      <div class="entry-card__meta mono">{{ post.venue }}</div>
+    {%- endif -%}
 
     {%- if post.excerpt -%}
       <p class="entry-card__excerpt">{{ post.excerpt | strip_html }}</p>

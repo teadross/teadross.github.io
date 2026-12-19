@@ -695,18 +695,19 @@ button:focus-visible {
   border-color: var(--border-strong);
 }
 
+/* 列表卡片头部：左列标题自适应折行，右列固定放置日期徽章，避免徽章随标题长短左右跳动 */
 .entry-card__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 12px;
-  margin-bottom: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 14px;
+  margin-bottom: 5px;
 }
 
 .entry-card__title {
   font-size: 0.96rem;
   font-weight: 650;
+  line-height: 1.45;
   color: var(--text-primary);
   border-bottom-color: transparent;
 }
