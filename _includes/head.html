@@ -22,7 +22,7 @@
 
 {%- comment -%}
   在页面首屏渲染前同步写入 data-theme 与 data-lang：
-  - 主题：优先读取 localStorage，其次跟随系统明暗模式。
+  - 主题：默认浅色（light），仅当用户手动切换并保存为 dark 时切到深色，避免首屏闪烁。
   - 语言：默认英文（en），仅当用户手动切换并保存为 zh 时切到中文，避免首屏闪烁。
 {%- endcomment -%}
 <script>
@@ -37,10 +37,8 @@
       savedLang = null;
     }
 
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var initialTheme = savedTheme === "dark" || savedTheme === "light"
-      ? savedTheme
-      : (prefersDark ? "dark" : "light");
+    // 默认启动固定为浅色（light）与英文（en），仅在用户手动持久化后覆盖
+    var initialTheme = savedTheme === "dark" ? "dark" : "light";
     var initialLang = savedLang === "zh" ? "zh" : "en";
 
     document.documentElement.setAttribute("data-theme", initialTheme);
