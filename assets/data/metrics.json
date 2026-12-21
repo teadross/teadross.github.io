@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T03:09:14Z",
+  "updated_at": "2026-12-21T08:42:41Z",
   "deduplicate_overlap": {
     "papers": 1,
     "citations": 0,
@@ -13,24 +13,24 @@
   "display": {
     "papers": "15+",
     "citations": "130+",
-    "patents": "24"
+    "patents": "24+"
   },
   "sources": {
     "google_scholar": {
       "papers": 13,
       "citations": 130,
       "patents": 1,
-      "status": "live",
+      "status": "cached_fallback",
       "fetched_at": "2026-12-19T03:09:11Z",
       "profile_url": "https://scholar.google.com/citations?user=2wnXZxgAAAAJ",
-      "note": "synced via Google Scholar"
+      "note": "保留上一次有效值（本次 Google Scholar 请求受限或超时）"
     },
     "google_patents": {
       "papers": 0,
       "citations": 0,
       "patents": 23,
       "status": "live",
-      "fetched_at": "2026-12-19T03:09:13Z",
+      "fetched_at": "2026-12-21T08:42:40Z",
       "profile_url": "https://patents.google.com/?inventor=%E6%9E%97%E7%8E%A0%E7%8F%89",
       "note": "synced via Google Patents (inventor=林玠珉)"
     },
